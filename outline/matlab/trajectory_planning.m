@@ -8,6 +8,7 @@
 % how each joint angle changes over time.
 % Needs Peter Corke's Robotics Toolbox for MATLAB on the path.
 % Same D-H model as the other two scripts
+% Build the serial link robot model from the four links
 % Time vector, 10 seconds in 0.05 s steps
 % Home pose and the pick pose (the pick pose is Qf2 from forward_kinematics.m)
 % jtraj makes a joint space trajectory with a smooth velocity profile, so the

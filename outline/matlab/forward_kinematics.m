@@ -13,5 +13,5 @@
 % Two joint configurations I measured off the real arm, in radians.
 % Qf1 is the pose above the pick up point, Qf2 is the pose above the drop point.
 % fkine gives the 4x4 transform of the end effector for each set of angles.
-% The last column is the x, y, z position in mm.
+% The top three values in the last column are the x, y, z position in mm.
 % Draw the arm in both poses so I can check them against the real DoBot

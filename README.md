@@ -51,11 +51,11 @@ Inverse kinematics goes the other way with `ikine`. Because the arm only has fou
 
 ![Forward kinematics script in MATLAB with the arm plotted](media/figures/forward-kinematics-matlab.png)
 
-*Forward kinematics: the transforms for both poses and the arm plotted. The code is blurred because the source is private.*
+*Forward kinematics: the transforms for both poses and the arm plotted.*
 
 ![Inverse kinematics script in MATLAB with the arm plotted](media/figures/inverse-kinematics-matlab.png)
 
-*Inverse kinematics: the solver recovering the joint angles for a target pose. The code is blurred.*
+*Inverse kinematics: the solver recovering the joint angles for a target pose.*
 
 ### Trajectory planning (MATLAB)
 
@@ -63,7 +63,7 @@ The trajectory script uses `jtraj` to plan the move from the home pose to the pi
 
 ![Trajectory planning script in MATLAB with the arm plotted along the path](media/figures/trajectory-planning-matlab.png)
 
-*Trajectory planning with jtraj from the home pose to the pick pose. The code is blurred.*
+*Trajectory planning with jtraj from the home pose to the pick pose.*
 
 ### Teaching and playback (DobotStudio)
 
@@ -105,9 +105,9 @@ The source code is private. Selected parts are available to employers for techni
 
 The same run at normal speed is in the repo as [real-arm-stacking.mp4](media/demo/real-arm-stacking.mp4) (44 s, no sound).
 
-**Pick and place (simulation).** My D-H model of the DoBot running dobot_pick_and_place.py unchanged, one recorded position at a time, with the joint angles solved by inverse kinematics on the model. The table height and suction cup length are worked out from the recorded pick heights. The script panel is blurred because the source is private.
+**Pick and place (simulation).** My D-H model of the DoBot running dobot_pick_and_place.py unchanged, one recorded position at a time, with the joint angles solved by inverse kinematics on the model. The table height and suction cup length are worked out from the recorded pick heights.
 
-![Simulated DoBot stacking three pieces, with the script panel blurred](media/demo/dobot-pick-and-place-sim.gif)
+![Simulated DoBot stacking three pieces next to the script it is running](media/demo/dobot-pick-and-place-sim.gif)
 
 The full sequence with captions:
 
