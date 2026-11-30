@@ -7,7 +7,7 @@ A four axis desktop robot arm that picks up 3D printed pieces with a suction cup
 ## What it does
 
 - Models the DoBot Magician as a four link robot in MATLAB and solves forward kinematics (joint angles in, suction cup position out) and inverse kinematics (target position in, joint angles out).
-- Plans a smooth joint space trajectory between the home pose and the pick pose so the arm eases in and out instead of jerking.
+- Plans a smooth joint space trajectory between the home pose and a measured pose so the arm eases in and out instead of jerking.
 - Runs a pick and place routine on the real arm: three 3D printed pieces are picked from the table one at a time and stacked into a tower, using the suction cup.
 - The same pieces were designed in TinkerCAD and printed so they would be light enough for the suction cup and flat enough to stack.
 
@@ -30,14 +30,14 @@ The DoBot Magician has four degrees of freedom: base rotation, shoulder, elbow a
 | 3, elbow | variable | 0 | 147 | 90 degrees |
 | 4, wrist rotation | variable | 0 | 0 | 0 |
 
-These are the same values used by all three MATLAB scripts.
+These are the values in the three MATLAB scripts. The inverse kinematics screenshot further down is from my first live script, which used different link values.
 
 ### From model to real arm
 
 ```mermaid
 flowchart LR
     A[MATLAB model<br/>D-H parameters in SerialLink] --> B[Forward and inverse<br/>kinematics, fkine and ikine]
-    B --> C[Trajectory planning<br/>jtraj, home to pick pose]
+    B --> C[Trajectory planning<br/>jtraj, home to a measured pose]
     C --> D[Teaching in DobotStudio<br/>move by hand, record x y z]
     D --> E[Python playback<br/>named positions, suction on and off]
     E --> F[Three printed pieces<br/>stacked on the table]
@@ -45,7 +45,7 @@ flowchart LR
 
 ### Forward and inverse kinematics (MATLAB)
 
-Both scripts build the same `SerialLink` model from the four links. Forward kinematics uses `fkine` to turn two sets of measured joint angles into 4 by 4 transforms, and the last column of each transform is the x, y, z position of the suction cup in mm. Those two positions are the pick pose and the drop pose that I then used on the real arm.
+Both scripts build the same `SerialLink` model from the four links. Forward kinematics uses `fkine` to turn two sets of measured joint angles into 4 by 4 transforms, and the last column of each transform is the x, y, z position of the end of the arm in mm. The model stops at the wrist and does not include the suction cup. I used these poses to check the model against the arm. The real pick and drop coordinates came from teaching in DobotStudio, described below.
 
 Inverse kinematics goes the other way with `ikine`. Because the arm only has four joints it cannot control all six parts of a pose, so the solver is given a mask that asks for x, y, z and one rotation and leaves the other two free. I check the answer by starting from known joint angles, running forward kinematics to get the target, then seeing whether the solver gets back to the same angles.
 
@@ -55,15 +55,15 @@ Inverse kinematics goes the other way with `ikine`. Because the arm only has fou
 
 ![Inverse kinematics script in MATLAB with the arm plotted](media/figures/inverse-kinematics-matlab.png)
 
-*Inverse kinematics: the solver recovering the joint angles for a target pose.*
+*Inverse kinematics in my first live script, with the earlier link values. In this run the start guess and the target were both all zeros, so it only shows the solver running, not the recovery check described above.*
 
 ### Trajectory planning (MATLAB)
 
-The trajectory script uses `jtraj` to plan the move from the home pose to the pick pose and back over 10 seconds in 0.05 second steps. `jtraj` gives a smooth velocity profile, so the joints accelerate and decelerate gently. The script animates the arm along the path, draws the line the suction cup traces through space, and plots all four joint angles against time.
+The trajectory script uses `jtraj` to plan the move from the home pose to one of the measured poses (Qf2) and back, 10 seconds each way in 0.05 second steps. `jtraj` gives a smooth velocity profile, so the joints accelerate and decelerate gently. The script animates the arm along the path, draws the line the end of the arm traces through space, and plots all four joint angles against time.
 
 ![Trajectory planning script in MATLAB with the arm plotted along the path](media/figures/trajectory-planning-matlab.png)
 
-*Trajectory planning with jtraj from the home pose to the pick pose.*
+*Trajectory planning with jtraj from the home pose to a measured pose.*
 
 ### Teaching and playback (DobotStudio)
 
@@ -95,7 +95,7 @@ The source code is private. Selected parts are available to employers for techni
 - `media/photos/` photos of the arm, the teaching session and the stacked pieces.
 - `media/cad/` the three printed pieces as STL files, which GitHub opens in a 3D viewer.
 - `media/figures/` the MATLAB plots, the DobotStudio screen and the TinkerCAD design of the pieces.
-- `media/demo/` the demo recordings, GIFs to watch here and one MP4 with captions.
+- `media/demo/` the demo recordings, GIFs to watch here and two MP4s with captions.
 
 ## Demo
 

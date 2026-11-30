@@ -16,7 +16,7 @@ Thumbs.db
 __pycache__/
 *.pyc
 
-# Videos stay out of the repo, they are linked from Google Drive
+# Raw videos stay out of the repo. The demo videos in media/ are added on purpose
 *.mov
 *.MOV
 *.mp4
