@@ -4,7 +4,7 @@
 
 % Trajectory planning for the DoBot Magician pick and place move.
 % Plans a smooth joint space path from the home pose to a measured pose and
-% back again, then plots the path the suction cup takes through space and
+% back again, then plots the path the wrist takes through space and
 % how each joint angle changes over time.
 % Needs Peter Corke's Robotics Toolbox for MATLAB on the path.
 % Same D-H model as the other two scripts
@@ -14,6 +14,6 @@
 % jtraj makes a joint space trajectory with a smooth velocity profile, so the
 % arm eases in and out instead of jerking.
 % Animate the arm going out and coming back
-% Work out where the suction cup is at every step so I can draw its path
+% Work out where the wrist is at every step so I can draw its path
 % Draw the end effector path on top of the robot plot
 % Joint angles against time, one line per joint

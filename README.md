@@ -61,9 +61,9 @@ Inverse kinematics goes the other way with `ikine`. Because the arm only has fou
 
 The trajectory script uses `jtraj` to plan the move from the home pose to one of the measured poses (Qf2) and back, 10 seconds each way in 0.05 second steps. `jtraj` gives a smooth velocity profile, so the joints accelerate and decelerate gently. The script animates the arm along the path, draws the line the end of the arm traces through space, and plots all four joint angles against time.
 
-![Trajectory planning script in MATLAB with the arm plotted along the path](media/figures/trajectory-planning-matlab.png)
+![The trajectory planning live script open in MATLAB, with the arm drawn in its figure window](media/figures/trajectory-planning-matlab.png)
 
-*Trajectory planning with jtraj from the home pose to a measured pose.*
+*The trajectory planning live script in MATLAB. The part on screen is the forward kinematics check for the measured pose, with the arm drawn in that pose.*
 
 ### Teaching and playback (DobotStudio)
 

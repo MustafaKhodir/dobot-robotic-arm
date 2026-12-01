@@ -4,7 +4,7 @@
 
 % Inverse kinematics for the DoBot Magician.
 % The other way round from forward kinematics: start from a target pose for
-% the suction cup and solve for the joint angles that get the arm there.
+% the wrist and solve for the joint angles that get the arm there.
 % Needs Peter Corke's Robotics Toolbox for MATLAB on the path.
 % Same D-H model as forward_kinematics.m so the two scripts agree
 % Build the serial link robot model from the four links
